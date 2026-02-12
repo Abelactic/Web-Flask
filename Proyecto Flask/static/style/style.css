@@ -132,6 +132,10 @@ p {
     color: white;
 }
 
+label {
+    color: white;
+}
+
 /* RESPONSIVE */
 @media (min-width: 900px) {
     .container {

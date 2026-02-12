@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Galería de Proyectos{% endblock %}
+
+{% block header_title %}Galería de Proyectos Personales{% endblock %}
+{% block header_description %}Explora los proyectos de software desarrollados por los alumnos.{% endblock %}
+
+{% block content %}
+    {% for proyecto in proyectos %}
+        <div class="card neon-purple reveal">
+            <img src="{{ url_for('static', filename=proyecto.imagen_ruta) }}" alt="{{ proyecto.titulo }}">
+            <h2>{{ proyecto.titulo }}</h2>
+            <p>{{ proyecto.descripcion }}</p>
+        </div>
+    {% endfor %}
+   
+{% endblock %}

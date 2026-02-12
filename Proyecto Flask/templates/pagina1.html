@@ -35,7 +35,7 @@
             <img src="{{ url_for('static', filename='img/analisis.jpg') }}" alt="Foto de gráficos de análisis">
             <h2>Gráficos de Análisis de Datos</h2>
             <p>Visualiza los resultados de mis análisis con datos de Kaggle.</p>
-            <a href="/pagina" class="btn">Ver más</a>
+            <a href="/pagina2" class="btn">Ver más</a>
         </div>
     </div>
     
@@ -43,71 +43,11 @@
         <p>© 2026 Mi Portafolio. Todos los derechos reservados.</p>
     </div>
 
-    <!-- Modal de Registro -->
-    <div class="modal fade" id="registroModal" tabindex="-1" aria-labelledby="registroModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="registroModalLabel">Registro de Visitante</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="registroForm">
-                        <div class="mb-3">
-                            <label for="nombre" class="form-label">Nombre</label>
-                            <input type="text" class="form-control" id="nombre" name="nombre" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Correo Electrónico</label>
-                            <input type="email" class="form-control" id="email" name="email" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="comentario" class="form-label">Comentario</label>
-                            <textarea class="form-control" id="comentario" name="comentario" rows="3" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Enviar</button>
-                    </form>
-                    <div id="mensaje" class="alert mt-3" style="display: none;"></div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
-        // Abrir modal al cargar la página
-        window.addEventListener('DOMContentLoaded', () => {
-            const modal = new bootstrap.Modal(document.getElementById('registroModal'));
-            modal.show();
-        });
-
-        // Manejo de formulario con AJAX
-        document.getElementById('registroForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const formData = new FormData(this);
-            fetch('/', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                const mensajeDiv = document.getElementById('mensaje');
-                mensajeDiv.textContent = data.mensaje;
-                mensajeDiv.className = data.success ? 'alert alert-success' : 'alert alert-danger';
-                mensajeDiv.style.display = 'block';
-                if (data.success) {
-                    setTimeout(() => {
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('registroModal'));
-                        modal.hide();
-                    }, 2000); // Cierra después de 2 segundos
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-        });
-
+        
         // Efecto de aparición para tarjetas
         const reveals = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
