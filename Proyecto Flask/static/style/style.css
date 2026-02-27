@@ -175,3 +175,75 @@ label {
     color: #0f2027;
     /* Texto en alertas para contraste */
 }
+
+
+/* CARRUSEL */
+.carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 40px;
+    /* Espacio para flechas */
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    flex-direction: row;
+    transition: transform 0.5s ease-in-out;
+    /* Transición suave */
+    gap: 20px;
+    /* Espacio entre tarjetas */
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 240, 255, 0.5);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 10;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.carousel-arrow:hover {
+    background: rgba(0, 240, 255, 1);
+}
+
+.carousel-arrow.left {
+    left: 10px;
+}
+
+.carousel-arrow.right {
+    right: 10px;
+}
+
+/* Ajustes para tarjetas en carrusel */
+.card {
+    flex: 0 0 calc(33.333% - 20px);
+    /* Ancho para 3 tarjetas (33.333% menos gap) */
+    min-width: calc(33.333% - 20px);
+    /* Evita que se encojan */
+}
+
+/* Responsivo: En pantallas pequeñas, mostrar 1 o 2 tarjetas */
+@media (max-width: 900px) {
+    .card {
+        flex: 0 0 calc(50% - 20px);
+        /* 2 tarjetas */
+        min-width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        flex: 0 0 100%;
+        /* 1 tarjeta */
+        min-width: 100%;
+    }
+}

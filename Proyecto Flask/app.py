@@ -125,38 +125,44 @@ Esto para que la pagina web sirva como portafolio y muestren lo que hemos creado
 @app.route('/admin', methods=['GET', 'POST'])
 def admin():
     mensaje = None
+
     if request.method == 'POST':
         titulo = request.form.get('titulo')
         descripcion = request.form.get('descripcion')
-        if 'imagen' not in request.files:
-            mensaje = 'No se seleccionó ninguna imagen.'
+
+        # Verificamos que se haya subido un archivo
+        if 'imagen' not in request.files or request.files['imagen'].filename == '':
+            mensaje = 'Por favor, selecciona una imagen.'
         else:
             file = request.files['imagen']
-            if file.filename == '':
-                mensaje = 'No se seleccionó ninguna imagen.'
-            elif file and allowed_file(file.filename) and titulo and descripcion:
+
+            if titulo and descripcion:
+
                 filename = file.filename
                 file_path = os.path.join(PROYECTOS_FOLDER, filename)
                 file.save(file_path)
 
+                # Cargamos o creamos la lista de proyectos
                 if os.path.exists(PROYECTOS_FILE):
-                    with open(PROYECTOS_FILE, 'r') as f:
+                    with open(PROYECTOS_FILE, 'r', encoding='utf-8') as f:
                         proyectos = json.load(f)
                 else:
                     proyectos = []
 
+                # Agregamos el nuevo proyecto
                 proyectos.append({
                     'titulo': titulo,
                     'descripcion': descripcion,
                     'imagen_ruta': f'proyectos/{filename}'
                 })
 
-                with open(PROYECTOS_FILE, 'w') as f:
-                    json.dump(proyectos, f, indent=4)
+                # Guardamos el archivo JSON
+                with open(PROYECTOS_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(proyectos, f, indent=4, ensure_ascii=False)
 
-                mensaje = 'Proyecto subido exitosamente.'
+                mensaje = '¡Proyecto subido exitosamente!'
             else:
-                mensaje = 'Archivo no permitido o campos incompletos.'
+                mensaje = 'Faltan el título o la descripción.'
 
     return render_template('admin.html', mensaje=mensaje)
 
